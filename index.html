@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Empleo — Solución UX/UI (EB1)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- BARRA DE NAVEGACIÓN GLOBAL (Conexión entre las 3 interfaces - P4 / Parte II) -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-logo" aria-hidden="true">CE</span>
+      <div>
+        <h1>Conecta Empleo</h1>
+        <p class="brand-subtitle">Plataforma Centralizada de Empleabilidad y Desarrollo</p>
+      </div>
+    </div>
+
+    <nav class="view-switcher" aria-label="Selector de interfaces por segmento">
+      <button class="nav-tab active" data-target="vista-1">
+        1. Estudiantes / Egresados (Móvil)
+      </button>
+      <button class="nav-tab" data-target="vista-2">
+        2. Profesionales / Reconversión (Web)
+      </button>
+      <button class="nav-tab" data-target="vista-3">
+        3. Inclusivo / Baja Exp. Digital (Accesible)
+      </button>
+    </nav>
+
+    <div class="palette-badge" title="Regla de color 60-30-10 aplicada">
+      <span class="dot dot-60"></span>60%
+      <span class="dot dot-30"></span>30%
+      <span class="dot dot-10"></span>10%
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- =====================================================================
+         VISTA 1: SEGMENTO 1 — ESTUDIANTES Y RECIÉN EGRESADOS (MÓVIL)
+         Principios HCI: Revelación (Disclosure), Clasificación múltiple,
+         Navegación enfocada, Reconocer antes que recordar, Feedback inmediato.
+         ===================================================================== -->
+    <section id="vista-1" class="view-panel active" aria-labelledby="titulo-v1">
+      <div class="section-context">
+        <h2 id="titulo-v1">Vista 1: Estudiantes Universitarios y Recién Egresados (Contexto Móvil)</h2>
+        <p>Optimizada para consultas rápidas en desplazamientos, traducción de jerga técnica y alertas de vencimiento.</p>
+      </div>
+
+      <div class="mobile-frame">
+        <div class="mobile-header">
+          <span>Hola, <strong>Camila</strong> 👋</span>
+          <span class="alert-pill" id="saved-counter-badge">Guardados: 1</span>
+        </div>
+
+        <!-- Buscador + Clasificación Múltiple -->
+        <div class="mobile-search-box">
+          <label for="mobile-search" class="sr-only">Buscar prácticas o cursos</label>
+          <input type="search" id="mobile-search" placeholder="Buscar prácticas, cursos, mentorías..." />
+          <div class="chip-group" role="group" aria-label="Filtros rápidos">
+            <button class="chip active" data-filter="todos">Todos</button>
+            <button class="chip" data-filter="practica">Prácticas</button>
+            <button class="chip" data-filter="curso">Certificaciones</button>
+            <button class="chip" data-filter="urgente">Por vencer</button>
+          </div>
+        </div>
+
+        <!-- Módulo IA Seg. 1: Asistente IA de Brechas Formativas (Explicable y con Control) -->
+        <div class="ai-card-mobile" id="ai-box-v1">
+          <div class="ai-header">
+            <span class="ai-tag">✨ Asistente IA de Ruta Formativa</span>
+            <button type="button" class="btn-link-sm" id="toggle-ai-v1">Ocultar</button>
+          </div>
+          <p class="ai-explanation" id="ai-explanation-v1">
+            <strong>Sugerido porque:</strong> Buscas prácticas en <em>Desarrollo Web</em> y reforzar <strong>SQL Básico</strong> aumenta tu compatibilidad en un 35%.
+          </p>
+          <div class="ai-control-row">
+            <label for="goal-select">Tu objetivo:</label>
+            <select id="goal-select">
+              <option value="web">Prácticas Desarrollo Web</option>
+              <option value="datos">Analítica de Datos Jr.</option>
+              <option value="ux">Diseño UX/UI</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Listado de tarjetas con Glosario Interactivo y Revelación (Disclosure) -->
+        <div class="mobile-cards-list" id="mobile-cards">
+          <article class="m-card" data-category="practica urgente">
+            <div class="m-card-top">
+              <span class="badge-type">Práctica Preprofesional</span>
+              <span class="badge-deadline">⏰ Vence en 2 días</span>
+            </div>
+            <h3>Practicante de Soporte y QA Digital</h3>
+            <p class="m-meta">Modalidad Híbrida • S/ 1,300 • Lima</p>
+            <p class="m-desc">
+              Apoyo en pruebas funcionales bajo metodología
+              <button type="button" class="glossary-term" data-term="Scrum: Marco de trabajo ágil dividido en entregas cortas llamadas Sprints.">Scrum</button>
+              y reporte de
+              <button type="button" class="glossary-term" data-term="KPIs: Indicadores clave que miden el rendimiento de un proceso o equipo.">KPIs</button>.
+            </p>
+            <div class="glossary-popover" hidden></div>
+
+            <div class="disclosure-content" hidden>
+              <ul>
+                <li>Estudiante de 7.º ciclo en adelante (Sistemas/Software).</li>
+                <li>Conocimiento básico de pruebas y documentación.</li>
+              </ul>
+            </div>
+
+            <div class="m-card-actions">
+              <button type="button" class="btn-outline-sm btn-disclosure">Ver requisitos</button>
+              <button type="button" class="btn-accent-sm btn-save saved">Guardado ✓</button>
+            </div>
+          </article>
+
+          <article class="m-card" data-category="curso">
+            <div class="m-card-top">
+              <span class="badge-type">Certificación Gratuita</span>
+              <span class="badge-ok">Inscripción abierta</span>
+            </div>
+            <h3>Bootcamp SQL y Modelado de Datos</h3>
+            <p class="m-meta">100% Virtual • 4 semanas • Certificado</p>
+            <p class="m-desc">
+              Aprende consultas relacionales y
+              <button type="button" class="glossary-term" data-term="ETL: Proceso de extraer, transformar y cargar datos desde distintas fuentes.">ETL</button>
+              con mentoría semanal en vivo.
+            </p>
+            <div class="glossary-popover" hidden></div>
+
+            <div class="disclosure-content" hidden>
+              <ul>
+                <li>Sin experiencia previa requerida.</li>
+                <li>Incluye proyecto práctico para portafolio.</li>
+              </ul>
+            </div>
+
+            <div class="m-card-actions">
+              <button type="button" class="btn-outline-sm btn-disclosure">Ver requisitos</button>
+              <button type="button" class="btn-accent-sm btn-save">Guardar alerta</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Barra de navegación inferior (Navegación Enfocada) -->
+        <nav class="mobile-bottom-nav" aria-label="Navegación móvil">
+          <button type="button" class="b-nav-item active">🏠 Explorar</button>
+          <button type="button" class="b-nav-item">🔖 Alertas</button>
+          <button type="button" class="b-nav-item">🎓 Ruta IA</button>
+          <button type="button" class="b-nav-item">👤 Perfil</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VISTA 2: SEGMENTO 2 — PROFESIONALES Y RECONVERSIÓN LABORAL (ESCRITORIO)
+         Principios HCI: Clasificación múltiple, Prevención de errores,
+         Reconocer antes que recordar, Control interno y Reversión fácil.
+         ===================================================================== -->
+    <section id="vista-2" class="view-panel" aria-labelledby="titulo-v2">
+      <div class="section-context">
+        <h2 id="titulo-v2">Vista 2: Profesionales con Experiencia o Reconversión Laboral (Web Escritorio)</h2>
+        <p>Comparador lado a lado, validación previa de requisitos obligatorios, privacidad granular y calibración del motor IA.</p>
+      </div>
+
+      <div class="desktop-grid">
+        <!-- Columna 1: Filtros y Panel de Privacidad Granular -->
+        <aside class="d-sidebar">
+          <div class="panel-card">
+            <h3>Filtros de Búsqueda</h3>
+            <label class="check-row"><input type="checkbox" class="desk-filter" value="remoto" checked /> Modalidad Remota</label>
+            <label class="check-row"><input type="checkbox" class="desk-filter" value="reconversion" checked /> Apto para Reconversión</label>
+            <label class="check-row"><input type="checkbox" class="desk-filter" value="mentoria" /> Incluye Mentoría</label>
+          </div>
+
+          <div class="panel-card privacy-card">
+            <h3>🔒 Control de Privacidad</h3>
+            <p class="small-muted">Decide qué información ven las empresas antes de postular:</p>
+            <label class="switch-row">
+              <span>CV visible solo a empresas verificadas</span>
+              <input type="checkbox" class="privacy-toggle" checked />
+            </label>
+            <label class="switch-row">
+              <span>Ocultar remuneración actual</span>
+              <input type="checkbox" class="privacy-toggle" checked />
+            </label>
+            <label class="switch-row">
+              <span>Compartir certificados solo bajo solicitud</span>
+              <input type="checkbox" class="privacy-toggle" />
+            </label>
+            <p class="privacy-status" id="privacy-feedback">Estado: Protección alta activa ✓</p>
+          </div>
+        </aside>
+
+        <!-- Columna 2: Comparador Lado a Lado + Validador Previo de Requisitos -->
+        <div class="d-center">
+          <div class="compare-header">
+            <h3>Comparador de Oportunidades Seleccionadas (2)</h3>
+            <span class="hint-text">Validación automática de requisitos antes de iniciar postulación</span>
+          </div>
+
+          <div class="compare-cards">
+            <!-- Opción A: Cumple requisitos -->
+            <article class="c-card" data-tags="remoto reconversion">
+              <div class="c-card-header">
+                <span class="match-pill" id="match-score-a">Afinidad IA: 91%</span>
+                <span class="status-pill ok">✓ Cumples 4/4 requisitos</span>
+              </div>
+              <h4>Analista Funcional TI (Reconversión)</h4>
+              <p class="company">FinTech Andina • Lima (100% Remoto)</p>
+
+              <table class="compare-table">
+                <tr><th>Remuneración</th><td><strong>S/ 4,800</strong> + bono anual</td></tr>
+                <tr><th>Modalidad</th><td>Remoto flexible</td></tr>
+                <tr><th>Beneficios</th><td>EPS 100%, capacitación certificada</td></tr>
+                <tr><th>Crecimiento</th><td>Línea a Product Owner en 12 meses</td></tr>
+              </table>
+
+              <div class="req-box req-ok">
+                <strong>Validador previo:</strong> Cuentas con experiencia en procesos y análisis requerida. Sin bloqueos.
+              </div>
+
+              <button type="button" class="btn-accent-full" id="btn-apply-a">
+                Postular con Perfil Verificado
+              </button>
+              <p class="apply-feedback" id="feedback-a" hidden></p>
+            </article>
+
+            <!-- Opción B: Prevención de errores por requisito faltante -->
+            <article class="c-card" data-tags="remoto reconversion mentoria">
+              <div class="c-card-header">
+                <span class="match-pill" id="match-score-b">Afinidad IA: 78%</span>
+                <span class="status-pill warn">⚠ Falta 1 requisito clave</span>
+              </div>
+              <h4>Especialista de Operaciones Cloud</h4>
+              <p class="company">NubeSur Perú • Híbrido (San Isidro)</p>
+
+              <table class="compare-table">
+                <tr><th>Remuneración</th><td><strong>S/ 5,500</strong> planilla completa</td></tr>
+                <tr><th>Modalidad</th><td>Híbrido (2 días oficina)</td></tr>
+                <tr><th>Beneficios</th><td>Seguro privado + vales alimentación</td></tr>
+                <tr><th>Crecimiento</th><td>Línea a Arquitecto Cloud</td></tr>
+              </table>
+
+              <div class="req-box req-warn">
+                <strong>Prevención de error:</strong> Esta oferta exige <em>Certificación AWS Cloud Practitioner</em> vigente.
+              </div>
+
+              <button type="button" class="btn-disabled-full" disabled>
+                Postulación bloqueada (Falta requisito)
+              </button>
+            </article>
+          </div>
+        </div>
+
+        <!-- Columna 3: Motor IA de Habilidades Transferibles con Control de Pesos -->
+        <aside class="d-ai-panel">
+          <div class="panel-card ai-panel-border">
+            <h3>🤖 Motor IA: Habilidades Transferibles</h3>
+            <p class="small-muted">Ajusta los criterios para recalcular el porcentaje de afinidad bajo tu control:</p>
+
+            <div class="slider-group">
+              <label for="weight-salary">Prioridad Salarial: <strong id="val-salary">50%</strong></label>
+              <input type="range" id="weight-salary" min="0" max="100" value="50" />
+            </div>
+
+            <div class="slider-group">
+              <label for="weight-skills">Habilidades Transferibles: <strong id="val-skills">80%</strong></label>
+              <input type="range" id="weight-skills" min="0" max="100" value="80" />
+            </div>
+
+            <div class="slider-group">
+              <label for="weight-remote">Trabajo Remoto: <strong id="val-remote">70%</strong></label>
+              <input type="range" id="weight-remote" min="0" max="100" value="70" />
+            </div>
+
+            <div class="ai-explain-box" id="ai-explain-v2">
+              <strong>Explicación IA:</strong> Tus habilidades en <em>gestión de clientes y análisis de procesos</em> se transfieren en un 88% a roles de Analista Funcional.
+            </div>
+
+            <button type="button" class="btn-outline-full" id="reset-ai-weights">
+              Restablecer criterios por defecto
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VISTA 3: SEGMENTO 3 — USUARIOS CON DIFICULTAD VISUAL O BAJA EXP. DIGITAL
+         Principios HCI: Uso equitativo, Información perceptible, Uso simple e
+         intuitivo, Visibilidad del estado, Reversión fácil de acciones.
+         ===================================================================== -->
+    <section id="vista-3" class="view-panel" aria-labelledby="titulo-v3">
+      <div class="section-context">
+        <h2 id="titulo-v3">Vista 3: Modo Accesible y Guiado (Baja Experiencia Digital / Dificultad Visual)</h2>
+        <p>Lectura de alto contraste, asistencia por voz con confirmación humana, autocompletado y constancia clara de estado.</p>
+      </div>
+
+      <div class="accessible-wrapper" id="accessible-root">
+        <!-- Controles de Accesibilidad (Información Perceptible) -->
+        <div class="a11y-toolbar" role="toolbar" aria-label="Herramientas de accesibilidad">
+          <button type="button" class="btn-a11y" id="btn-toggle-font">Aa+ Aumentar Letra</button>
+          <button type="button" class="btn-a11y" id="btn-toggle-contrast">◐ Alto Contraste</button>
+          <button type="button" class="btn-a11y" id="btn-read-aloud">🔊 Escuchar Guía</button>
+        </div>
+
+        <!-- Interfaz Emergente: Asistente Conversacional por Voz (VUI) con Control Humano -->
+        <div class="vui-card">
+          <h3>🎙️ Asistente Guiado por Voz (Interfaz Emergente)</h3>
+          <p>Presiona el botón para dictar qué empleo o curso buscas sin navegar menús complejos:</p>
+          <div class="vui-actions">
+            <button type="button" class="btn-secondary-lg" id="btn-simulate-voice">
+              🎙️ Simular Búsqueda por Voz
+            </button>
+          </div>
+          <div class="vui-confirm-box" id="vui-result" hidden>
+            <p><strong>Te entendí lo siguiente:</strong> <em>"Busco empleo administrativo a tiempo completo cerca de mi distrito."</em></p>
+            <p class="small-muted">Control del usuario: Verifica si la interpretación es correcta antes de continuar.</p>
+            <div class="vui-btn-row">
+              <button type="button" class="btn-accent-sm" id="btn-vui-accept">Sí, es correcto ✓</button>
+              <button type="button" class="btn-outline-sm" id="btn-vui-clear">Corregir búsqueda</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra de Progreso Numerada (Visibilidad del Estado del Sistema) -->
+        <ol class="stepper" aria-label="Progreso de postulación">
+          <li class="step active" id="step-ind-1">1. Datos Precargados</li>
+          <li class="step" id="step-ind-2">2. Revisar Resumen</li>
+          <li class="step" id="step-ind-3">3. Constancia y Estado</li>
+        </ol>
+
+        <!-- Paso 1 y 2: Autocompletado (evita abandono por formularios largos) -->
+        <div class="guided-card" id="guided-step-1">
+          <h3>Paso 1: Verifica tus datos autocompletados</h3>
+          <p>Ya cargamos tu perfil guardado para que no tengas que volver a escribir tu información:</p>
+          <div class="autofill-summary">
+            <p><strong>Nombre completo:</strong> Jorge Luis Mendoza Paredes</p>
+            <p><strong>Distrito:</strong> Ate, Lima</p>
+            <p><strong>Puesto elegido:</strong> Asistente Administrativo — Municipalidad / Sede Este</p>
+            <p><strong>Currículum adjunto:</strong> CV_Jorge_Mendoza_2026.pdf (Verificado ✓)</p>
+          </div>
+          <button type="button" class="btn-accent-lg" id="btn-confirm-submit">
+            Confirmar y Enviar Postulación Ahora
+          </button>
+        </div>
+
+        <!-- Paso 3: Comprobante inequívoco + Seguimiento en tiempo real -->
+        <div class="guided-card receipt-card" id="guided-step-3" hidden>
+          <div class="receipt-banner">
+            <span class="check-icon">✓</span>
+            <div>
+              <h3>¡Postulación Registrada con Éxito!</h3>
+              <p>Código de constancia: <strong>#CE-2026-8492</strong> (No necesitas volver a enviar tu CV)</p>
+            </div>
+          </div>
+
+          <h4>Seguimiento en tiempo real de tu proceso:</h4>
+          <ul class="tracking-list">
+            <li class="track-done"><strong>1. Postulación recibida:</strong> Completado hoy (Constancia generada)</li>
+            <li class="track-current"><strong>2. Revisión de perfil:</strong> En curso (Te avisaremos por mensaje claro)</li>
+            <li class="track-pending"><strong>3. Entrevista:</strong> Pendiente de programación</li>
+            <li class="track-pending"><strong>4. Resultado final:</strong> Pendiente</li>
+          </ul>
+
+          <button type="button" class="btn-outline-sm" id="btn-reset-guided">
+            ← Volver al paso anterior
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Conecta Empleo • Prototipo Funcional UX/UI — Curso HCI for UX Design (1ASI0784) • Regla de Color 60-30-10</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
